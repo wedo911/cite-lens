@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>CiteLens — offline citation coverage checker (private)</title>
+<meta name="description" content="CiteLens: find uncited claims & unused references. 100% in-browser, private, no data leaves device. Supports [1] and (Author 2024)."/>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a0c10">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div>
+      <h1>CiteLens <span style="font-weight:400;color:var(--muted);font-size:13px">— citation coverage</span></h1>
+      <div class="sub" id="subtitle">Paste your <b>document</b> + <b>references</b> → find <b>uncited claims</b> & <b>unused refs</b>. 100% local, private.</div>
+    </div>
+    <div class="row">
+      <select id="langSel"><option value="en">English</option><option value="ar">العربية</option></select>
+      <a class="badge" href="https://github.com/wedo911/cite-lens" target="_blank" rel="noopener">★ GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" style="display:flex;flex-direction:column;gap:14px;margin-top:14px">
+  <div class="card">
+    <div class="row" style="gap:8px">
+      <span class="badge"><span class="dot" style="background:#22c55e"></span> cited</span>
+      <span class="badge"><span class="dot" style="background:#f59e0b"></span> uncited claim</span>
+      <span class="badge"><span class="dot" style="background:#ef4444"></span> orphan [99] not in refs</span>
+      <span class="badge"><span class="dot" style="background:#a855f7"></span> unused ref</span>
+    </div>
+    <div class="k" style="margin-top:8px" id="privacyNote">Privacy: all parsing in browser. No upload. Supports <code>[1]</code> <code>[1,2]</code> <code>[1-3]</code> and <code>(Author 2024)</code>.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b id="labelDoc">Document</b><button class="ghost" id="exDocBtn">Example</button></div>
+      <textarea id="taDoc" placeholder="Paste article / thesis / report…"></textarea>
+      <div class="k" id="countDoc"></div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b id="labelRef">References</b><button class="ghost" id="exRefBtn">Example refs</button></div>
+      <textarea id="taRef" placeholder="[1] Author. Title. 2024.&#10;[2] ..."></textarea>
+      <div class="k" id="countRef"></div>
+    </div>
+  </div>
+
+  <div class="card row">
+    <button id="runBtn">Check coverage</button>
+    <button class="ghost" id="clearBtn">Clear</button>
+    <button class="ghost" id="exportJsonBtn">Export JSON</button>
+    <button class="ghost" id="exportMdBtn">Export Markdown</button>
+    <span class="badge" id="stats">—</span>
+  </div>
+
+  <div id="out" style="display:none;flex-direction:column;gap:14px"></div>
+
+  <div class="card">
+    <b id="howTitle">How it works</b>
+    <ul class="k" id="howList">
+      <li>Regex parses citations: <code>\[(\d+([-,]\d+)*)\]</code> `core.js:7` + author-year `core.js:24`, and references `core.js:31` (`[1]` / `1.`).</li>
+      <li>Maps citations to sentences `core.js:43`, flags uncited claims (&gt;40 chars) `core.js:58`, unused refs & orphans `core.js:61`, coverage % `core.js:66`.</li>
+      <li>Heuristic only — no ML, zero download, instant.</li>
+    </ul>
+  </div>
+</main>
+
+<footer>MIT · For humans & AI · <a href="https://github.com/wedo911/cite-lens">github.com/wedo911/cite-lens</a></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "cite-lens",
+  "version": "1.0.0",
+  "description": "CiteLens — offline citation coverage checker. Find uncited claims & unused refs, 100% in-browser, private.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "dev": "npx serve ."
+  },
+  "keywords": ["citation","coverage","academic","offline","privacy","pwa"],
+  "license": "MIT",
+  "author": "wedo911"
+}
